@@ -1,0 +1,455 @@
+/* Oil-painted portrait layer integrated across project art, about, contact and capabilities */
+
+.painted-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.about-print .painted-portrait,
+.contact-portrait .painted-portrait {
+  position: absolute;
+  inset: 0;
+}
+
+/* GEO answer becomes a painted canvas with a glass reading layer */
+
+.geo-collage .geo-answer-card {
+  top: 11%;
+  right: 3.5%;
+  width: 39%;
+  height: 38%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  color: #fff;
+  background: #ff659f;
+  border: 0.2cqw solid rgba(255, 255, 255, 0.46);
+  border-radius: 3.2cqw;
+  box-shadow: 0 2.8cqw 6cqw rgba(0, 0, 0, 0.34);
+  transform: rotate(2.6deg);
+}
+
+.geo-answer-paint {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+
+.geo-answer-paint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(24, 13, 27, 0.08), transparent 38%, rgba(255, 89, 151, 0.22));
+  mix-blend-mode: soft-light;
+}
+
+.geo-answer-content {
+  position: absolute;
+  z-index: 3;
+  right: 1.2cqw;
+  bottom: 1.2cqw;
+  left: 1.2cqw;
+  padding: 1.45cqw 1.55cqw;
+  color: #17131a;
+  background: rgba(255, 238, 226, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 2cqw;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 1.2cqw 3cqw rgba(24, 13, 28, 0.22);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+}
+
+.geo-answer-content > small {
+  display: block;
+  color: rgba(23, 19, 26, 0.55);
+  font-size: 0.67cqw;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+}
+
+.geo-answer-content .geo-answer-spark {
+  top: -1.6cqw;
+  right: 0.2cqw;
+  color: rgba(23, 19, 26, 0.11);
+  font-size: 6.4cqw;
+}
+
+.geo-answer-content p {
+  margin: 0.72cqw 0 0.9cqw;
+  font-size: 1.25cqw;
+  line-height: 1.45;
+}
+
+.geo-answer-content .geo-answer-sources {
+  padding-top: 0.72cqw;
+  border-top-color: rgba(17, 15, 21, 0.18);
+}
+
+.geo-answer-content .geo-answer-sources i {
+  width: 1.55cqw;
+  height: 1.55cqw;
+}
+
+.geo-collage .geo-citation-seal {
+  top: 6%;
+  right: 28%;
+  width: 11.5cqw;
+  height: 11.5cqw;
+}
+
+.geo-collage .geo-citation-seal strong {
+  font-size: 3.8cqw;
+}
+
+/* FLOW generated image and GROW campaign paintings */
+
+.flow-image .painted-portrait {
+  position: absolute;
+  inset: 0;
+}
+
+.grow-painted {
+  position: absolute;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.grow-care {
+  isolation: isolate;
+}
+
+.grow-painted-care {
+  inset: 0;
+  opacity: 0.94;
+}
+
+.grow-care::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 82, 54, 0.46), rgba(255, 82, 54, 0.06) 58%, transparent),
+    linear-gradient(0deg, rgba(255, 82, 54, 0.54), transparent 42%);
+  mix-blend-mode: multiply;
+}
+
+.grow-painted-reading {
+  right: -9%;
+  bottom: 3%;
+  width: 94%;
+  height: 64%;
+  opacity: 0.82;
+  mix-blend-mode: multiply;
+  transform: rotate(-2deg);
+}
+
+.grow-reading {
+  isolation: isolate;
+}
+
+.grow-reading::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(243, 231, 209, 0.88) 0%, rgba(243, 231, 209, 0.3) 53%, transparent 80%);
+}
+
+.grow-reading > * {
+  z-index: 2;
+}
+
+/* Interactive six-panel painted capability wall */
+
+.capability-palette {
+  display: flex;
+  gap: 13px;
+  width: 100%;
+  height: 640px;
+  overflow: hidden;
+}
+
+.capability-panel {
+  position: relative;
+  flex: 0.72 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  color: #fff;
+  text-align: left;
+  background: #101211;
+  border: 0;
+  border-radius: 33px;
+  cursor: pointer;
+  outline: 0;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 25px 70px rgba(0, 0, 0, 0.26);
+  transition: flex 0.75s cubic-bezier(0.2, 0.75, 0.2, 1), filter 0.45s ease, transform 0.45s ease;
+}
+
+.capability-panel::before {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  padding: 1.2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.08) 28%, transparent 58%, rgba(255, 255, 255, 0.32));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.capability-panel:not(.is-active) {
+  filter: saturate(0.82) brightness(0.78);
+}
+
+.capability-panel:not(.is-active):hover {
+  filter: saturate(1) brightness(0.92);
+  transform: translateY(-5px);
+}
+
+.capability-panel.is-active {
+  flex: 2.45 1 0;
+}
+
+.capability-panel-paint {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+}
+
+.capability-panel-paint .painted-portrait {
+  width: 100%;
+  height: 100%;
+  transform:
+    translate(var(--portrait-x, 0%), var(--portrait-y, 0%))
+    scaleX(var(--portrait-flip, 1))
+    scale(var(--portrait-scale, 1.04))
+    rotate(var(--portrait-rotate, 0deg));
+  transition: transform 1s cubic-bezier(0.2, 0.75, 0.2, 1), filter 0.5s ease;
+}
+
+.capability-panel.is-active .capability-panel-paint .painted-portrait {
+  transform:
+    translate(var(--portrait-x, 0%), var(--portrait-y, 0%))
+    scaleX(var(--portrait-flip, 1))
+    scale(var(--portrait-active-scale, 1))
+    rotate(var(--portrait-rotate, 0deg));
+}
+
+.capability-panel.panel-1 { --portrait-scale: 1.03; --portrait-active-scale: 1; --portrait-rotate: -1deg; --portrait-x: -2%; }
+.capability-panel.panel-2 { --portrait-scale: 1.12; --portrait-active-scale: 1.02; --portrait-rotate: 3deg; --portrait-flip: -1; --portrait-x: 7%; --portrait-y: 2%; }
+.capability-panel.panel-3 { --portrait-scale: 1.17; --portrait-active-scale: 1.05; --portrait-rotate: -3deg; --portrait-y: 7%; --portrait-x: -4%; }
+.capability-panel.panel-4 { --portrait-scale: 1.15; --portrait-active-scale: 1.03; --portrait-rotate: 2deg; --portrait-flip: -1; --portrait-x: 8%; --portrait-y: -3%; }
+.capability-panel.panel-5 { --portrait-scale: 1.19; --portrait-active-scale: 1.07; --portrait-rotate: -2deg; --portrait-x: -7%; --portrait-y: 4%; }
+.capability-panel.panel-6 { --portrait-scale: 1.16; --portrait-active-scale: 1.04; --portrait-rotate: 4deg; --portrait-flip: -1; --portrait-x: 5%; --portrait-y: 6%; }
+
+.capability-panel-wash {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 6, 6, 0.48), transparent 32%, rgba(5, 6, 6, 0.09) 52%, rgba(5, 6, 6, 0.94) 100%),
+    linear-gradient(90deg, rgba(5, 6, 6, 0.4), transparent 34%);
+  transition: background 0.5s ease;
+}
+
+.capability-panel.is-active .capability-panel-wash {
+  background:
+    linear-gradient(180deg, rgba(5, 6, 6, 0.42), transparent 32%, rgba(5, 6, 6, 0.08) 46%, rgba(5, 6, 6, 0.96) 100%),
+    linear-gradient(90deg, rgba(5, 6, 6, 0.26), transparent 38%);
+}
+
+.capability-panel-top {
+  position: absolute;
+  z-index: 4;
+  top: 25px;
+  right: 25px;
+  left: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.capability-panel-top > span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #0b0c0a;
+  background: rgba(248, 247, 239, 0.92);
+  border-radius: 50%;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 17px;
+}
+
+.capability-panel-top small {
+  overflow: hidden;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capability-panel-top i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 31px;
+  height: 31px;
+  margin-left: auto;
+  color: #fff;
+  background: rgba(9, 11, 10, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  font-size: 18px;
+  font-style: normal;
+  backdrop-filter: blur(13px);
+  transition: color 0.3s ease, background 0.3s ease, transform 0.4s ease;
+}
+
+.capability-panel.is-active .capability-panel-top i {
+  color: #0b0c0a;
+  background: #d7ff45;
+  transform: rotate(180deg);
+}
+
+.capability-panel-copy {
+  position: absolute;
+  z-index: 4;
+  right: 17px;
+  bottom: 28px;
+  left: 17px;
+  transition: right 0.45s ease, left 0.45s ease;
+}
+
+.capability-panel.is-active .capability-panel-copy {
+  right: 27px;
+  left: 27px;
+}
+
+.capability-panel-copy h3 {
+  margin: 0 0 12px;
+  color: #f5f6ef;
+  font-family: var(--font-cn);
+  font-size: clamp(21px, 1.45vw, 24px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  white-space: normal;
+  word-break: keep-all;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.62);
+}
+
+.capability-panel-copy p {
+  width: min(390px, 28vw);
+  max-height: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: var(--font-cn);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.85;
+  transform: translateY(12px);
+  transition: max-height 0.45s ease, opacity 0.45s ease, transform 0.45s ease;
+}
+
+.capability-panel-copy > span {
+  display: block;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  color: #d7ff45;
+  font-size: 8px;
+  letter-spacing: 0.17em;
+  transition: max-height 0.45s ease, opacity 0.45s ease, margin 0.45s ease;
+}
+
+.capability-panel.is-active .capability-panel-copy h3 {
+  font-size: clamp(31px, 2.5vw, 44px);
+  white-space: nowrap;
+}
+
+.capability-panel.is-active .capability-panel-copy p {
+  max-height: 95px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.capability-panel.is-active .capability-panel-copy > span {
+  max-height: 20px;
+  margin-top: 17px;
+  opacity: 1;
+}
+
+@media (max-width: 1200px) {
+  .capability-palette {
+    height: 580px;
+  }
+
+  .capability-panel.is-active {
+    flex: 2.1 1 0;
+  }
+
+  .capability-panel-copy p {
+    width: 290px;
+  }
+}
+
+@media (max-width: 820px) {
+  .capability-palette {
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .capability-panel,
+  .capability-panel.is-active {
+    flex: none;
+    width: 100%;
+    height: 190px;
+    min-height: 190px;
+    border-radius: 28px;
+    transition: height 0.65s cubic-bezier(0.2, 0.75, 0.2, 1), filter 0.4s ease;
+  }
+
+  .capability-panel.is-active {
+    height: 410px;
+  }
+
+  .capability-panel-top {
+    top: 20px;
+    right: 20px;
+    left: 20px;
+  }
+
+  .capability-panel-copy {
+    right: 21px;
+    bottom: 22px;
+    left: 21px;
+  }
+
+  .capability-panel-copy h3,
+  .capability-panel.is-active .capability-panel-copy h3 {
+    font-size: 29px;
+  }
+
+  .capability-panel-copy p {
+    width: min(320px, 86vw);
+    font-size: 11px;
+  }
+}

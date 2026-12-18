@@ -1,0 +1,465 @@
+/* Compact interactive oil-painting studio: detail card, featured canvas, six thumbnails */
+
+.skill-paint-canvas {
+  display: grid;
+  grid-template-columns: minmax(280px, 330px) minmax(280px, 1fr) 248px;
+  align-items: center;
+  gap: 20px;
+  height: 580px;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 52% 45%, rgba(255, 103, 170, 0.12), transparent 31%),
+    radial-gradient(circle at 80% 20%, rgba(96, 116, 255, 0.16), transparent 25%),
+    #090b0b;
+}
+
+.skill-studio-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skill-studio-backdrop i {
+  position: absolute;
+  display: block;
+  opacity: 0.8;
+  filter: blur(0.4px);
+}
+
+.skill-studio-backdrop i:nth-child(1) {
+  top: -31%;
+  right: 12%;
+  width: 42%;
+  height: 64%;
+  border-radius: 48%;
+  background:
+    repeating-linear-gradient(92deg, transparent 0 9px, rgba(255, 255, 255, 0.16) 9px 12px, transparent 12px 18px),
+    linear-gradient(135deg, #ff5b9d, #ffb946 48%, #d7ff45);
+  opacity: 0.25;
+  transform: rotate(13deg);
+}
+
+.skill-studio-backdrop i:nth-child(2) {
+  right: -9%;
+  bottom: -24%;
+  width: 47%;
+  height: 62%;
+  border-radius: 45% 55% 43% 57%;
+  background: linear-gradient(135deg, #526cff, #50ddd2 54%, #d7ff45);
+  opacity: 0.2;
+  transform: rotate(-17deg);
+}
+
+.skill-studio-backdrop i:nth-child(3) {
+  bottom: -22%;
+  left: 24%;
+  width: 44%;
+  height: 35%;
+  background: repeating-linear-gradient(90deg, rgba(255, 103, 167, 0.3) 0 10px, transparent 10px 17px);
+  clip-path: polygon(0 42%, 9% 18%, 18% 34%, 29% 6%, 39% 29%, 51% 12%, 62% 36%, 76% 17%, 88% 33%, 100% 22%, 94% 72%, 78% 60%, 66% 84%, 51% 62%, 37% 85%, 22% 66%, 8% 82%);
+  transform: rotate(-8deg);
+}
+
+.skill-studio-backdrop i:nth-child(4) {
+  top: 17%;
+  left: 34%;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  opacity: 0.14;
+  background-image: radial-gradient(#fff 1.4px, transparent 1.7px);
+  background-size: 10px 10px;
+}
+
+.skill-studio-backdrop b {
+  position: absolute;
+  border-radius: 50%;
+  background: #ff65a3;
+  box-shadow: 0 0 20px rgba(255, 101, 163, 0.32);
+}
+
+.skill-studio-backdrop b:nth-of-type(1) { top: 9%; right: 31%; width: 15px; height: 11px; }
+.skill-studio-backdrop b:nth-of-type(2) { right: 28%; bottom: 14%; width: 22px; height: 16px; background: #d7ff45; }
+
+.skill-paint-canvas::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 6, 6, 0.64), transparent 28%, transparent 74%, rgba(5, 6, 6, 0.42)),
+    linear-gradient(0deg, rgba(5, 6, 6, 0.42), transparent 25%);
+}
+
+.skill-bristle-trail {
+  z-index: 3;
+  width: 210px;
+  height: 62px;
+  opacity: var(--trail-opacity);
+}
+
+.skill-pointer-swatch {
+  z-index: 25;
+  width: 30px;
+  height: 30px;
+}
+
+.skill-canvas-detail {
+  position: relative;
+  z-index: 8;
+  top: auto;
+  left: auto;
+  width: auto;
+  min-width: 0;
+  padding: 28px 27px 25px;
+  border-radius: 29px;
+  transform: none;
+  animation: skillStudioDetailIn 0.48s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+@keyframes skillStudioDetailIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.skill-canvas-detail h3 {
+  margin: 22px 0 13px;
+  font-size: clamp(33px, 2.6vw, 43px);
+}
+
+.skill-canvas-detail > p {
+  font-size: 11.5px;
+  line-height: 1.82;
+}
+
+.skill-detail-footer {
+  margin-top: 21px;
+  padding-top: 15px;
+}
+
+.skill-featured-painting {
+  position: relative;
+  z-index: 7;
+  justify-self: center;
+  width: min(100%, 335px);
+  height: 438px;
+  margin: 0;
+  overflow: hidden;
+  background: #101210;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 34px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 28px 65px rgba(0, 0, 0, 0.42);
+  animation: skillFeaturedIn 0.52s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+@keyframes skillFeaturedIn {
+  from { opacity: 0; transform: translateY(14px) rotate(-1.5deg) scale(0.975); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); filter: blur(0); }
+}
+
+.skill-featured-art {
+  position: absolute;
+  inset: 7px;
+  overflow: hidden;
+  border-radius: 27px;
+}
+
+.skill-featured-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(6, 7, 7, 0.5), transparent 38%, rgba(255, 255, 255, 0.05));
+  pointer-events: none;
+}
+
+.skill-featured-art .painted-portrait {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.03);
+}
+
+.skill-featured-caption {
+  position: absolute;
+  z-index: 3;
+  right: 17px;
+  bottom: 17px;
+  left: 17px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+  padding: 13px 14px;
+  color: #fff;
+  border-radius: 19px;
+  background: linear-gradient(135deg, rgba(9, 11, 10, 0.76), rgba(28, 31, 30, 0.46)) !important;
+}
+
+.skill-featured-caption > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.skill-featured-caption small {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 6.5px;
+  letter-spacing: 0.15em;
+}
+
+.skill-featured-caption strong {
+  font-family: var(--font-cn);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.skill-featured-caption > span {
+  padding-bottom: 2px;
+  color: #d7ff45;
+  font-size: 6.5px;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+}
+
+.skill-thumbnail-panel {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  min-width: 0;
+  padding: 12px 0;
+}
+
+.skill-gallery-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 13px;
+  padding: 0 2px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.skill-gallery-heading > span {
+  font-size: 7px;
+  letter-spacing: 0.17em;
+}
+
+.skill-gallery-heading strong {
+  color: #fff;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 0.8;
+}
+
+.skill-gallery-heading strong small {
+  color: rgba(255, 255, 255, 0.42);
+  font-family: var(--font-sans);
+  font-size: 8px;
+}
+
+.skill-thumbnail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.skill-thumbnail-grid button {
+  position: relative;
+  height: 128px;
+  padding: 4px;
+  overflow: hidden;
+  color: #fff;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 19px;
+  cursor: none;
+  outline: 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+  opacity: 0.72;
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.skill-thumbnail-grid button:hover,
+.skill-thumbnail-grid button:focus-visible {
+  z-index: 2;
+  opacity: 1;
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.skill-thumbnail-grid button.is-active {
+  opacity: 1;
+  border-color: #d7ff45;
+  box-shadow: 0 0 0 2px rgba(215, 255, 69, 0.12), 0 15px 34px rgba(0, 0, 0, 0.34);
+}
+
+.skill-thumbnail-art {
+  position: relative;
+  display: block;
+  height: 91px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.skill-thumbnail-art .painted-portrait {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.05);
+  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1), filter 0.4s ease;
+}
+
+.skill-thumbnail-grid button:hover .painted-portrait,
+.skill-thumbnail-grid button.is-active .painted-portrait {
+  transform: scale(1.1);
+  filter: hue-rotate(26deg) saturate(1.18);
+}
+
+.skill-thumbnail-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 5px;
+  overflow: hidden;
+}
+
+.skill-thumbnail-label i {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.skill-thumbnail-label small {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.48);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 11px;
+}
+
+.skill-thumbnail-label strong {
+  overflow: hidden;
+  font-family: var(--font-cn);
+  font-size: 8px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.skill-gallery-hint {
+  margin: 12px 2px 0;
+  color: rgba(255, 255, 255, 0.34);
+  font-family: var(--font-cn);
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+@media (max-width: 1200px) {
+  .skill-paint-canvas {
+    grid-template-columns: minmax(255px, 310px) minmax(250px, 1fr) 224px;
+    gap: 15px;
+    height: 570px;
+    padding: 22px;
+  }
+
+  .skill-canvas-detail {
+    padding: 24px 23px 22px;
+  }
+
+  .skill-canvas-detail h3 {
+    font-size: 35px;
+  }
+
+  .skill-featured-painting {
+    width: min(100%, 310px);
+    height: 410px;
+  }
+
+  .skill-thumbnail-grid button {
+    height: 120px;
+  }
+
+  .skill-thumbnail-art {
+    height: 84px;
+  }
+}
+
+@media (max-width: 940px) {
+  .skill-paint-canvas {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    height: auto;
+    padding: 17px;
+  }
+
+  .skill-canvas-detail {
+    order: 1;
+    width: 100%;
+  }
+
+  .skill-featured-painting {
+    order: 2;
+    width: min(100%, 340px);
+    height: 385px;
+  }
+
+  .skill-thumbnail-panel {
+    order: 3;
+    align-self: auto;
+    width: 100%;
+    padding: 4px 0 2px;
+  }
+
+  .skill-thumbnail-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .skill-thumbnail-grid button {
+    height: 132px;
+  }
+
+  .skill-thumbnail-art {
+    height: 96px;
+  }
+}
+
+@media (max-width: 520px) {
+  .skill-paint-canvas {
+    padding: 12px;
+    border-radius: 28px;
+  }
+
+  .skill-canvas-detail {
+    padding: 23px 22px 20px;
+  }
+
+  .skill-featured-painting {
+    height: 365px;
+  }
+
+  .skill-thumbnail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-thumbnail-grid button {
+    height: 124px;
+  }
+
+  .skill-thumbnail-art {
+    height: 88px;
+  }
+}
